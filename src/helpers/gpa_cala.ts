@@ -81,11 +81,18 @@ export const calculateAcademicStats = (semesters: SemesterEntry[], requirements:
     if (cgpa >= 3.0) canRegister = 21;
     else if (cgpa >= 2.0) canRegister = 18;
 
+    let level = 1;
+    if (totalEarnedHours >= 104) level = 4;
+    else if (totalEarnedHours >= 69) level = 3;
+    else if (totalEarnedHours >= 36) level = 2;
+    
+
     return {
         cgpa,
         totalEarnedHours,
         canRegister,
         alerts,
+        level,
         semesters: semestersStats,
     };
 }
