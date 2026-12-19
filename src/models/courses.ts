@@ -1,5 +1,5 @@
 
-export const courses: Record<string, { name: string; credits: number }> = {
+export const COURSES: Record<string, { name: string; credits: number }> = {
     BSC121: {name: "Physics I", credits: 3},
     CIS160: {name: "Introduction to Computer Science", credits: 3},
     BSC122: {name: "Calculus I", credits: 3},
@@ -100,7 +100,7 @@ export const courses: Record<string, { name: string; credits: number }> = {
     STY350: {name: "Selected Topic (5)", credits: 3},
 } as const
 
-export type CourseId = keyof typeof courses;
+export type CourseId = keyof typeof COURSES;
 
 export const CURRICULUM = {
   1: {
