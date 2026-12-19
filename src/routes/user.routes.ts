@@ -13,4 +13,4 @@ userRouter.post("/signup", usernameValidation, isPasswordValid, create_user);
 userRouter.patch("/changepassword", verifyToken, isCorrectPassword, isPasswordValid, changePass);
 
 
-userRouter.get("/login", logIn);
+userRouter.post("/login", logIn);

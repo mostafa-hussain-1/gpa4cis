@@ -73,9 +73,9 @@ export const calculateAcademicStats = (semesters: SemesterEntry[], requirements:
 
     const cgpa = totalCumulativeHours > 0 ? Number((totalCumulativePoints / totalCumulativeHours).toFixed(3)) : 0;
     
-    if (requirements?.humanRights) totalEarnedHours += 2;
-    if (requirements?.summerTraining1) totalEarnedHours += 2;
-    if (requirements?.summerTraining2) totalEarnedHours += 2;
+    if (requirements?.humanRights === true) totalEarnedHours += 2;
+    if (requirements?.summerTraining1 === true) totalEarnedHours += 2;
+    if (requirements?.summerTraining2 === true) totalEarnedHours += 2;
 
     let canRegister = 14;
     if (cgpa >= 3.0) canRegister = 21;

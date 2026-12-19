@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from "express";
+import { COURSES } from "../models/courses.js";
 
 
 const VALID_TERMS = new Set([1, 2, 3]);
@@ -40,7 +41,7 @@ export const courses_validation = (req: Request, res: Response, next: NextFuncti
 
         const { course_id, grade } = item;
 
-        if (typeof course_id !== 'string' || !Object.prototype.hasOwnProperty.call(courses, course_id)) {
+        if (typeof course_id !== 'string' || !Object.prototype.hasOwnProperty.call(COURSES, course_id)) {
             return res.status(400).json({ message: `Invalid course_id: ${course_id}` });
         }
 

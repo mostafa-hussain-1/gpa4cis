@@ -7,7 +7,7 @@ import bcrypt from "bcrypt";
 
 export const usernameValidation = async (req: Request, res: Response, next: NextFunction) => {
 
-    const { username } = req.body.user_name;
+    const username = req.body.username;
 
     if (typeof username !== 'string') {
         return res.status(400).json({ message: "Please Enter a valid username" })
@@ -36,7 +36,7 @@ export const usernameValidation = async (req: Request, res: Response, next: Next
 }
 
 export const isPasswordValid = async (req: Request, res: Response, next: NextFunction) => {
-    const { password } = req.body.password;
+    const password = req.body.password;
 
     if (!password) {
         return res.status(400).json({ message: "Password is required" });

@@ -8,11 +8,11 @@ import jwt from "jsonwebtoken"
 
 export const create_user = async (req: Request, res: Response) => {
 
-    const { user_name, password } = req.body;
+    const { username, password } = req.body;
 
     try {
         const newUser = new User({
-            user_name,
+            username,
             password,
         })
 
@@ -56,15 +56,15 @@ export const logIn = async (req: Request, res: Response) => {
 
     try {
 
-        const { userName, password } = req.body;
+        const { username, password } = req.body;
 
-        const cleanUserName = userName.trim().toLowerCase();
+        const cleanUserName = username.trim().toLowerCase();
         
         if (!cleanUserName || !password) {
             return res.status(400).json({message: "Please enter username and password"})
         }
 
-        const user = await User.findOne({ cleanUserName }).select('+password');
+        const user = await User.findOne({ username: cleanUserName }).select('+password');
 
         if (!user) {
             return res.status(400).json({message: "Username or password is incorrect"})
@@ -73,7 +73,7 @@ export const logIn = async (req: Request, res: Response) => {
         const isPasswordValid = await bcrypt.compare(password, user.password)
 
         if (!isPasswordValid) {
-            return res.status(400).json({message: "Username or password is incorrect"})
+            return res.status(400).json({message: " or password is incorrect"})
         }
 
         const token = jwt.sign(

@@ -1,7 +1,7 @@
 import { Schema, model } from "mongoose";
 
 export const User = model("User", new Schema ({
-    user_name: {
+    username: {
         type: String,
         required: true,
         unique: true,

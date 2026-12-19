@@ -5,7 +5,7 @@ import { calculateAcademicStats } from "../helpers/gpa_cala.js";
 
 
 export const manage_semesters_courses = async (req: AuthRequest, res: Response) => {
-    const id = req.user;
+    const id = req.user?.id;
     const { year, term, courses } = req.body;
 
     try {
@@ -58,7 +58,7 @@ export const manage_semesters_courses = async (req: AuthRequest, res: Response) 
 
 export const get_my_stats = async (req: AuthRequest, res: Response) => {
 
-    const id = req.user;
+    const id = req.user?.id;
 
     try {
 
@@ -77,3 +77,33 @@ export const get_my_stats = async (req: AuthRequest, res: Response) => {
         return res.status(500).json({ message: "Internal serval error", error });
     }
 }
+
+export const updateRequirements = async (req: AuthRequest, res: Response) => {
+  try {
+    const id = req.user?.id;
+    const { humanRights, summerTraining1, summerTraining2 } = req.body;
+
+    const updates: Record<string, boolean> = {};
+    if (typeof humanRights === 'boolean') updates['requirements.humanRights'] = humanRights;
+    if (typeof summerTraining1 === 'boolean') updates['requirements.summerTraining1'] = summerTraining1;
+    if (typeof summerTraining2 === 'boolean') updates['requirements.summerTraining2'] = summerTraining2;
+
+    if (Object.keys(updates).length === 0) {
+        return res.status(400).json({ message: 'No valid requirements provided' });
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(
+        id,
+        { $set: updates },
+        { returnDocument: 'after' }
+    );
+
+    if (!updatedUser) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    return res.status(200).json(calculateAcademicStats(updatedUser.semesters, updatedUser.requirements));
+    } catch (error) {
+        return res.status(500).json({ message: 'Internal server error' });
+    }
+};
