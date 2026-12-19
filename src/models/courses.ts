@@ -14,7 +14,6 @@ export const courses: Record<string, { name: string; credits: number }> = {
     BSC126: {name: "Physics II", credits: 3},
     STU140: {name: "Business", credits: 2},
     STU150: {name: "Ethics", credits: 2},
-    HUM119: {name: "Human Rights", credits: 2},
     
 
     CIS250: {name: "Object Oriented Programming", credits: 3},
@@ -109,7 +108,7 @@ export const CURRICULUM = {
       GEN: ["BSC121", "CIS160", "BSC122", "HUM110", "BSC123", "STU130"],
     },
     2: {
-      GEN: ["CIS150", "CIS124", "BSC125", "BSC126", "STU140", "STU150", "HUM119"],
+      GEN: ["CIS150", "CIS124", "BSC125", "BSC126", "STU140", "STU150"],
     },
   },
   2: {

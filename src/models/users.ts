@@ -38,5 +38,10 @@ export const User = model("User", new Schema ({
             },
         ],
         default: [],
-    }
+    },
+    requirements: {
+        humanRights: { type: Boolean, default: false },
+        summerTraining1: { type: Boolean, default: false },
+        summerTraining2: { type: Boolean, default: false },
+    },
 }))

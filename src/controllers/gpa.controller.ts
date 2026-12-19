@@ -53,3 +53,4 @@ export const manage_semesters_courses = async (req: AuthRequest, res: Response) 
         return res.status(500).json({ message: "Internal serval error" });
     }
 };
+
