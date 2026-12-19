@@ -22,7 +22,7 @@ export const courses_validation = (req: Request, res: Response, next: NextFuncti
         return res.status(400).json({ message: 'Term must be 1 (Fall), 2 (Spring), or 3 (Summer)' });
     }
 
-    if (!Array.isArray(courses) || courses.length === 0) {
+    if (!Array.isArray(courses)) {
         return res.status(400).json({ message: 'Courses must be a non-empty array' });
     }
 
