@@ -16,21 +16,27 @@ export const User = model("User", new Schema ({
         required: true,
         select: false,
     },
-    courses: {
-        type: [{
-            course_id: {
-                type: String,
-                required: true,
+    semesters: {
+        type: [
+            {
+                year: {
+                    type: Number,
+                    required: true,
+                },
+                term: {
+                    type: Number,
+                    enum: [1, 2, 3],
+                    required: true,
+                },
+                courses: [
+                    {
+                        course_id: { type: String, required: true },
+                        grade: { type: String, required: true },
+                        _id: false,
+                    },
+                ],
             },
-            grade: {
-                type: String,
-                required: true,
-            },
-            semester: {
-                type: Number,
-                requierd: false,
-            },
-        }],
-        required: false,
+        ],
+        default: [],
     }
 }))
