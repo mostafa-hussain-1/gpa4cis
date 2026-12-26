@@ -50,7 +50,7 @@ export const manage_semesters_courses = async (req: AuthRequest, res: Response) 
         
         const stats = calculateAcademicStats (updatedUser.semesters, updatedUser.requirements);
     
-        return res.status(200).json({ stats });
+        return res.status(200).json(stats);
     } catch(error) {
         return res.status(500).json({ message: "Internal serval error", error });
     }
@@ -102,7 +102,9 @@ export const updateRequirements = async (req: AuthRequest, res: Response) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    return res.status(200).json(calculateAcademicStats(updatedUser.semesters, updatedUser.requirements));
+    const stats = calculateAcademicStats (updatedUser.semesters, updatedUser.requirements);
+    
+    return res.status(200).json(stats);
     } catch (error) {
         return res.status(500).json({ message: 'Internal server error' });
     }
