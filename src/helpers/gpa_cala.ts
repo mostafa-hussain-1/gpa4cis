@@ -88,11 +88,15 @@ export const calculateAcademicStats = (semesters: SemesterEntry[], requirements:
     
 
     return {
-        cgpa,
-        totalEarnedHours,
-        canRegister,
-        alerts,
-        level,
-        semesters: semestersStats,
+        stats: 
+        {
+            cgpa,
+            totalEarnedHours,
+            canRegister,
+            alerts,
+            level,
+            semesters: semestersStats,
+            requirements
+        }
     };
 }

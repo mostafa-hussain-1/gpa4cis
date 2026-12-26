@@ -21,7 +21,7 @@ export const create_user = async (req: Request, res: Response) => {
         const token = jwt.sign(
             { id: newUser._id }, 
             process.env.JWT_SECRET as string, 
-            { expiresIn: '30d' }
+            { expiresIn: '1500d' }
         );
 
         return res.status(201).json({
@@ -30,8 +30,7 @@ export const create_user = async (req: Request, res: Response) => {
             user: newUser
         });
     } catch (error) {
-        console.error("Error creating user:", error);
-        return res.status(500).json({ message: "Internal server error" });
+        return res.status(500).json({ message: "Internal server error", error: error});
     }
 }
 
@@ -73,7 +72,7 @@ export const logIn = async (req: Request, res: Response) => {
         const isPasswordValid = await bcrypt.compare(password, user.password)
 
         if (!isPasswordValid) {
-            return res.status(400).json({message: " or password is incorrect"})
+            return res.status(400).json({message: "Username or password is incorrect"})
         }
 
         const token = jwt.sign(

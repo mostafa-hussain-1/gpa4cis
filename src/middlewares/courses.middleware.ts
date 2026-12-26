@@ -19,7 +19,7 @@ export const courses_validation = (req: Request, res: Response, next: NextFuncti
         return res.status(400).json({ message: 'Invalid academic year' });
     }
 
-    if (typeof term !== 'number' || !VALID_TERMS.has(term)) {
+    if (typeof term !== 'number' || !VALID_TERMS.has(term) || term > 3 || term < 1) {
         return res.status(400).json({ message: 'Term must be 1 (Fall), 2 (Spring), or 3 (Summer)' });
     }
 

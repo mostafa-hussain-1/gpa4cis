@@ -29,9 +29,12 @@ export const usernameValidation = async (req: Request, res: Response, next: Next
             return res.status(409).json({ message: "Username already exists" });
         }
     } catch(error) {
+        if ((error as any)?.code === 11000) {
+            return res.status(409).json({ message: 'Username already exists' });
+        }
         return res.status(500).json({ message: "Internal Server Error", details: error });
     }
-    req.body.user_name = { cleanUserName };
+    req.body.username = cleanUserName;
     next();
 }
 
@@ -54,7 +57,7 @@ export const isPasswordValid = async (req: Request, res: Response, next: NextFun
         const salt = await bcrypt.genSalt(10);
         req.body.password = await bcrypt.hash(password, salt);
     } catch (error) {
-        return res.status(500).json({message: "Internal Server Error"})
+        return res.status(500).json({message: "Internal Server Error", error: error})
     }
 
     next();

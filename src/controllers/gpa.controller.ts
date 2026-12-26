@@ -70,7 +70,7 @@ export const get_my_stats = async (req: AuthRequest, res: Response) => {
 
         const stats = calculateAcademicStats (user.semesters, user.requirements);
     
-        return res.status(200).json({ stats });
+        return res.status(200).json(stats);
 
     } catch (error) {
 
